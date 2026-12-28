@@ -1,0 +1,19 @@
+
+ALL TEST BLOCKS
+blocks 86,259  anomalies 2,525
+accuracy  0.9998
+precision 0.9976
+recall    0.9956
+f1        0.9966
+TN 83,728  FP 6  FN 11  TP 2,514
+
+ONLY SEQUENCES NOT SEEN IN TRAINING
+blocks 1,904  anomalies 510
+accuracy  0.9916
+precision 0.9901
+recall    0.9784
+f1        0.9842
+TN 1,389  FP 5  FN 11  TP 499
+
+threshold 0.99
+test blocks identical to a training sequence: 97.8%
