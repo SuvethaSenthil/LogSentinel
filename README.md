@@ -118,3 +118,30 @@ Run it, after the Version 1 steps:
     python make_demo.py
     streamlit run app.py
 
+## Version 3: Investigating failures
+The model detects anomalies; simple rules suggest what to check.
+
+- Clue groups: data transfer error, delete problem, record mismatch,
+  block copied again, empty data packet, write never completed.
+- Validation blocks with at least one clue: 100.0% of anomalies and
+  0.4% of normal blocks.
+- report.py creates a timeline report for one block.
+- The dashboard shows possible problems for each flagged block.
+
+### Computers linked to more failures
+| Computer | Training | Validation |
+|---|---|---|
+| 10.251.39.160 | 17.63% | 16.98% |
+| 10.251.106.10 | 15.25% | 17.74% |
+| 10.251.123.33 | 11.10% | 10.57% |
+| 10.251.107.50 | 8.73% | 8.26% |
+
+Average failure rate: 2.93%.
+
+Limitations: the dataset has no root cause labels, so clues and suspect
+computers are not proven causes.
+
+    python causes.py
+    python report.py
+    python hosts.py
+

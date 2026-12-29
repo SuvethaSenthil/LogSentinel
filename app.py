@@ -4,6 +4,7 @@ import csv
 import streamlit as st
 import torch
 from drain3 import TemplateMiner
+from causes import find_clues
 from drain3.file_persistence import FilePersistence
 
 from dataset import MAX_LEN, UNKNOWN_ID
@@ -89,6 +90,8 @@ def dashboard():
             flagged = {row["block"] for row in found}
             st.write(f"**{name}:** caught {len(flagged & real)} of {len(real)} "
                      f"anomalies, {len(flagged - real)} false alarms")
+        for row in m.finals:
+            row["possible problems"] = ", ".join(find_clues(m.events[row["block"]]))
         st.dataframe(m.finals)
 
 
