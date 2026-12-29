@@ -90,3 +90,31 @@ extract it into `data/raw`. Then:
 
 &#x20;   python predict.py --block <BLOCK\_ID>
 
+
+## Version 2: Live monitoring
+A Streamlit dashboard replays log lines as if they were arriving live.
+
+1. Early alert: after 10 minutes of silence (log time), a model trained
+   on partial sequences checks the block.
+2. Final check: the Version 1 model checks the finished history.
+
+| Early stage, validation set | Precision | Recall | F1 |
+|---|---|---|---|
+| Version 1 model | 99.67% | 47.43% | 64.27% |
+| Live model | 96.81% | 55.27% | 70.36% |
+
+47.1% of validation anomalies look identical to a normal training block
+after 10 minutes, which limits early detection.
+
+Demo replay (1,000 test blocks, 27 anomalies): early alerts caught 13
+with 1 false alarm; the final check caught 26 with none.
+
+![Dashboard](dashboard.png)
+
+Run it, after the Version 1 steps:
+
+    python make_snapshot.py
+    python train_live.py
+    python make_demo.py
+    streamlit run app.py
+

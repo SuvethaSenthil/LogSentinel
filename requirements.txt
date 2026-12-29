@@ -3,3 +3,4 @@ drain3==0.9.11
 numpy
 scikit-learn
 matplotlib
+streamlit
